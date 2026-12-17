@@ -198,7 +198,7 @@ await page.reload()
 check('no re-seed after reset', await page.getByText('Belum ada kebiasaan aktif').isVisible())
 
 // 8. PWA
-const manifest = await page.evaluate(async () => (await fetch('/manifest.json')).json())
+const manifest = await page.evaluate(async () => (await fetch('./manifest.json')).json())
 check('manifest', manifest.display === 'standalone' && manifest.icons.length >= 3)
 await page.waitForTimeout(1500)
 const sw = await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)
