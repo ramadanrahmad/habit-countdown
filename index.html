@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id" class="dark" style="color-scheme: dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1120" />
+    <meta name="description" content="Countdown tenggat waktu dan pelacak kebiasaan harian. Tanpa login, data tersimpan di perangkatmu." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Kebiasaan" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Target &amp; Kebiasaan</title>
+    <script>
+      // Terapkan tema tersimpan sebelum render pertama agar tidak berkedip.
+      try {
+        var s = JSON.parse(localStorage.getItem('habit-countdown:v1') || 'null')
+        var light = s && s.settings && s.settings.theme === 'light'
+        var el = document.documentElement
+        el.classList.toggle('dark', !light)
+        el.style.colorScheme = light ? 'light' : 'dark'
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', light ? '#f8fafc' : '#0b1120')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Aplikasi ini membutuhkan JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
